@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpotPlus · proyecto de análisis de trading por estructura de mercado</title>
+<meta name="description" content="SpotPlus es un proyecto personal de Alejandro Rojas Córdova: un asistente que analiza el oro (XAUUSD) por estructura de mercado y calcula el riesgo de cada operación.">
+<style>
+  :root {
+    --fondo: #0e1621;
+    --panel: #162130;
+    --linea: #263446;
+    --texto: #e8edf3;
+    --suave: #9aa8ba;
+    --oro: #e0ac4e;
+    --sube: #5fb28a;
+    --baja: #c9645a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --fondo: #f6f4ef;
+      --panel: #ffffff;
+      --linea: #ddd8cc;
+      --texto: #1b2433;
+      --suave: #5b6778;
+      --oro: #9a6a12;
+      --sube: #2f7d58;
+      --baja: #a8443b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 72px; }
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  h2 { margin: 48px 0 10px; font-size: 1.3rem; line-height: 1.3; }
+  p { margin: 0 0 14px; max-width: 64ch; }
+  .lead { font-size: 1.15rem; color: var(--suave); max-width: 58ch; }
+  .grafico {
+    margin: 36px 0 8px;
+    padding: 18px 18px 10px;
+    background: var(--panel);
+    border: 1px solid var(--linea);
+    border-radius: 10px;
+  }
+  .grafico svg { display: block; width: 100%; height: auto; }
+  .pie-grafico { margin: 8px 0 0; font-size: 0.9rem; color: var(--suave); }
+  ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 64ch; }
+  li { margin-bottom: 8px; }
+  .aviso {
+    margin-top: 48px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--oro);
+    background: var(--panel);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.96rem;
+    color: var(--suave);
+  }
+  a { color: var(--oro); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 2px; }
+  footer { margin-top: 40px; font-size: 0.9rem; color: var(--suave); }
+</style>
+</head>
+<body>
+<main>
+  <h1>SpotPlus</h1>
+  <p class="lead">Un asistente que analiza el oro (XAUUSD) por estructura de mercado y calcula cuánto arriesgar en cada operación. Proyecto personal de Alejandro Rojas Córdova, desarrollador independiente.</p>
+
+  <div class="grafico">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Velas con la estructura de mercado: mínimos y máximos cada vez más altos, y una línea de rompimiento">
+      <line x1="40" y1="92" x2="610" y2="92" stroke="var(--oro)" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <polyline points="70,170 150,120 215,146 305,78 380,112 470,46 560,70"
+                fill="none" stroke="var(--suave)" stroke-width="1.5" stroke-dasharray="2 5"/>
+      <g stroke-width="2">
+        <g stroke="var(--baja)"><line x1="70" y1="150" x2="70" y2="188"/><line x1="115" y1="140" x2="115" y2="170"/></g>
+        <g stroke="var(--sube)"><line x1="150" y1="110" x2="150" y2="150"/><line x1="185" y1="118" x2="185" y2="158"/><line x1="260" y1="100" x2="260" y2="140"/></g>
+        <g stroke="var(--baja)"><line x1="215" y1="132" x2="215" y2="162"/></g>
+        <g stroke="var(--sube)"><line x1="305" y1="66" x2="305" y2="108"/><line x1="345" y1="82" x2="345" y2="122"/></g>
+        <g stroke="var(--baja)"><line x1="380" y1="100" x2="380" y2="128"/></g>
+        <g stroke="var(--sube)"><line x1="425" y1="70" x2="425" y2="112"/><line x1="470" y1="34" x2="470" y2="76"/><line x1="515" y1="48" x2="515" y2="88"/><line x1="560" y1="58" x2="560" y2="96"/></g>
+      </g>
+      <g>
+        <rect x="64" y="156" width="12" height="22" fill="var(--baja)"/><rect x="109" y="146" width="12" height="18" fill="var(--baja)"/>
+        <rect x="144" y="118" width="12" height="26" fill="var(--sube)"/><rect x="179" y="126" width="12" height="24" fill="var(--sube)"/>
+        <rect x="209" y="138" width="12" height="18" fill="var(--baja)"/><rect x="254" y="108" width="12" height="26" fill="var(--sube)"/>
+        <rect x="299" y="74" width="12" height="26" fill="var(--sube)"/><rect x="339" y="90" width="12" height="24" fill="var(--sube)"/>
+        <rect x="374" y="104" width="12" height="18" fill="var(--baja)"/><rect x="419" y="78" width="12" height="26" fill="var(--sube)"/>
+        <rect x="464" y="42" width="12" height="26" fill="var(--sube)"/><rect x="509" y="56" width="12" height="24" fill="var(--sube)"/>
+        <rect x="554" y="66" width="12" height="22" fill="var(--sube)"/>
+      </g>
+      <text x="44" y="84" fill="var(--oro)" font-size="13" font-family="inherit">rompimiento de estructura</text>
+    </svg>
+    <p class="pie-grafico">Ilustración esquemática: máximos y mínimos cada vez más altos, y el nivel cuyo rompimiento marca un cambio de estructura.</p>
+  </div>
+
+  <h2>Qué es</h2>
+  <p>SpotPlus es una herramienta que estoy desarrollando para estudiar el comportamiento del oro. Lee velas de mercado, identifica máximos y mínimos, marca rompimientos de estructura y propone escenarios que se pueden revisar y probar en histórico antes de usarlos.</p>
+
+  <h2>Qué incluye</h2>
+  <ul>
+    <li>Un servidor de análisis y una aplicación web y móvil para ver el gráfico, las zonas y los escenarios.</li>
+    <li>Un cálculo de riesgo: se fija un porcentaje o un monto por operación y se obtiene el tamaño de posición que respeta ese límite.</li>
+    <li>Pruebas sobre datos históricos y una bitácora para registrar los resultados.</li>
+  </ul>
+
+  <h2>Cómo usa cTrader Open API</h2>
+  <p>La aplicación se conecta a mi propia cuenta de cTrader, por ahora una cuenta demo, para leer datos de mercado y datos de esa cuenta. No administra dinero de terceros, no maneja cuentas de otras personas y no está abierta al público: es de uso personal.</p>
+
+  <p class="aviso">SpotPlus es un proyecto de desarrollo y estudio. No ofrece asesoría financiera ni promete resultados. Operar en los mercados implica riesgo de pérdida.</p>
+
+  <footer>
+    Contacto: <a href="mailto:infinitumc36@gmail.com">infinitumc36@gmail.com</a>
+  </footer>
+</main>
+</body>
+</html>
